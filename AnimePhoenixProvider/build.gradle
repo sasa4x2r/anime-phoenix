@@ -1,0 +1,9 @@
+version = 1
+
+cloudstream {
+    description = "Anime Phoenix - anime-phoenix.com (Arabic subs, direct player)"
+    authors = ["Instinct"]
+    language = "ar"
+    status = 1
+    tvTypes = ["Anime", "AnimeMovie", "Movie"]
+}
