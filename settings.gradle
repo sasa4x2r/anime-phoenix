@@ -1,0 +1,5 @@
+rootProject.name = "CloudstreamPlugins"
+
+rootDir.listFiles()?.findAll {
+    it.isDirectory() && (new File(it, "build.gradle").exists() || new File(it, "build.gradle.kts").exists())
+}?.each { include(it.name) }
