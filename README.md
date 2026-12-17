@@ -31,3 +31,8 @@ then dex the classes with `d8` and zip `classes.dex` + `manifest.json` into the 
 
 - The site's first mirror host (`new.anime-phoenix.workers.dev`) no longer resolves; the plugin lists all mirrors, so pick another server if one fails.
 - Nothing here stores credentials or tokens.
+
+## Providers in this repository
+
+- **Anime Phoenix** (`AnimePhoenixProvider.cs3`) - anime-phoenix.com
+- **MySeed** (`MySeedProvider.cs3`) - myseed.sbs (Arabic movies and series)
