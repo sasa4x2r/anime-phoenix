@@ -40,16 +40,21 @@ class MySeedProvider : MainAPI() {
         "Referer" to referer
     )
 
+    // Cloudstream pairs are (data to name): the first value is the request key, the second is the row label.
     override val mainPage = mainPageOf(
-        "مضاف حديثا" to "recently",
-        "الأكثر مشاهدة" to "trend",
-        "أفلام عربية" to "category/arabic-movies",
-        "أفلام أجنبية" to "category/foreign-movies",
-        "مسلسلات كورية" to "category/مسلسلات-كوريه"
+        "recently" to "أضيف حديثاً",
+        "trend" to "الأكثر مشاهدة",
+        "category/arabic-movies" to "أفلام عربية",
+        "category/foreign-movies" to "أفلام أجنبية",
+        "category/مسلسلات-كوريه" to "مسلسلات كورية"
     )
 
+    private fun encodePath(path: String): String =
+        path.split("/").joinToString("/") { URLEncoder.encode(it, "UTF-8").replace("+", "%20") }
+
     override suspend fun getMainPage(page: Int, request: MainPageRequest): HomePageResponse {
-        val url = if (page <= 1) "$mainUrl/${request.data}/" else "$mainUrl/${request.data}/page/$page/"
+        val path = encodePath(request.data)
+        val url = if (page <= 1) "$mainUrl/$path/" else "$mainUrl/$path/page/$page/"
         val items = parseBlocks(Http.get(url, headers()))
         return newHomePageResponse(request.name, items)
     }
