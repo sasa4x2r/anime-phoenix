@@ -52,10 +52,11 @@ class AnimePhoenixProvider : MainAPI() {
         "Referer" to referer
     )
 
+    // Cloudstream pairs are (data to name): the first value is the request key, the second is the row label.
     override val mainPage = mainPageOf(
-        "أحدث الأنمي" to "animes",
-        "أحدث الحلقات" to "episodes",
-        "أفلام" to "movies"
+        "animes" to "أحدث الأنمي",
+        "episodes" to "أحدث الحلقات",
+        "movies" to "أفلام"
     )
 
     override suspend fun getMainPage(page: Int, request: MainPageRequest): HomePageResponse {
