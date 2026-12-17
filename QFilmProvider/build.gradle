@@ -1,0 +1,9 @@
+version = 1
+
+cloudstream {
+    description = "QFilm - a.qfilm.tv (Arabic movies, direct HLS and mp4 players)"
+    authors = ["Instinct"]
+    language = "ar"
+    status = 1
+    tvTypes = ["Movie"]
+}
