@@ -1,9 +1,0 @@
-version = 1
-
-cloudstream {
-    description = "CimaNow - cimanow.cc (Arabic movies, Forafile direct mp4)"
-    authors = ["Instinct"]
-    language = "ar"
-    status = 1
-    tvTypes = ["Movie", "TvSeries"]
-}
