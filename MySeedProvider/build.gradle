@@ -1,9 +1,0 @@
-version = 1
-
-cloudstream {
-    description = "MySeed - myseed.sbs (Arabic movies and series, direct mp4 player)"
-    authors = ["Instinct"]
-    language = "ar"
-    status = 1
-    tvTypes = ["Movie", "AnimeMovie", "Others"]
-}
