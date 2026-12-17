@@ -1,0 +1,57 @@
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+        maven { url 'https://jitpack.io' }
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:7.1.3'
+        classpath 'com.github.recloudstream:gradle:master-SNAPSHOT'
+        classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:2.0.21'
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+        maven { url 'https://jitpack.io' }
+    }
+}
+
+subprojects {
+    apply plugin: 'com.android.library'
+    apply plugin: 'kotlin-android'
+    apply plugin: 'com.lagradost.cloudstream3.gradle'
+
+    cloudstream {
+        setRepo(System.getenv("GITHUB_REPOSITORY") ?: "https://github.com/sasa4x2r/anime-phoenix-cloudstream")
+    }
+
+    android {
+        compileSdkVersion 30
+
+        defaultConfig {
+            minSdkVersion 21
+            targetSdkVersion 30
+        }
+
+        compileOptions {
+            sourceCompatibility JavaVersion.VERSION_1_8
+            targetCompatibility JavaVersion.VERSION_1_8
+        }
+
+        tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+            kotlinOptions {
+                jvmTarget = "1.8"
+                freeCompilerArgs += ["-Xskip-metadata-version-check"]
+            }
+        }
+    }
+
+    dependencies {
+        compileOnly 'com.github.recloudstream:cloudstream:master-SNAPSHOT'
+        implementation 'org.jetbrains.kotlin:kotlin-stdlib:2.0.21'
+        implementation 'org.jsoup:jsoup:1.13.1'
+    }
+}
